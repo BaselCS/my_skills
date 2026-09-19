@@ -51,7 +51,17 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `pydantic` | `frameworks/python/pydantic_ai/pydantic` | `pydantic_ai` | `618/678` | Pydantic Validation |
 | `pydantic-ai-harness` | `frameworks/python/pydantic_ai/pydantic-ai-harness` | `pydantic_ai` | `619/673` | Building with Pydantic AI Harness |
 
-## 3. Databases & Storage (Postgres, Redis, Supabase) (10 skills)
+## 3. Gemini AI & APIs (5 skills)
+
+| Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
+|---|---|---|---|---|
+| `gemini-api-dev` | `frameworks/gemini_ai/apis/gemini-api-dev` | `core` | `634/693` | Gemini API Development Skill |
+| `gemini-interactions-api` | `frameworks/gemini_ai/apis/gemini-interactions-api` | `core` | `626/682` | Gemini Interactions API Skill |
+| `gemini-live-api-dev` | `frameworks/gemini_ai/apis/gemini-live-api-dev` | `core` | `630/686` | Gemini Live API Development Skill |
+| `gemini-omni-flash-api` | `frameworks/gemini_ai/apis/gemini-omni-flash-api` | `core` | `612/670` | Gemini Omni Flash Skill |
+| `google-antigravity-sdk` | `frameworks/gemini_ai/apis/google-antigravity-sdk` | `core` | `631/689` | Google Antigravity SDK |
+
+## 4. Databases & Storage (Postgres, Redis, Supabase) (10 skills)
 
 | Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
 |---|---|---|---|---|
@@ -66,7 +76,7 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `redis-semantic-cache` | `databases/redis/redis-semantic-cache` | `redis` | `622/684` | Redis Semantic Cache |
 | `supabase` | `databases/supabase` | `postgres` | `578/641` | Supabase |
 
-## 4. Web, PixiJS & UI/UX Design (37 skills)
+## 5. Web, PixiJS & UI/UX Design (35 skills)
 
 | Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
 |---|---|---|---|---|
@@ -105,10 +115,8 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `ui-styling` | `frameworks/web/ui_ux_design/ui-styling` | `web` | `621/680` | UI Styling Skill |
 | `ui-ux-pro-max` | `frameworks/web/ui_ux_design/ui-ux-pro-max` | `web` | `636/689` | UI/UX Pro Max - Design Intelligence |
 | `xstate` | `frameworks/web/xstate` | `xstate` | `630/690` | XState v5 Skill |
-| `generative_ui` | `global/quality_and_dev/generative_ui` | `web` | `619/678` | Generative UI |
-| `skill-builder` | `global/quality_and_dev/skill-builder` | `web` | `627/686` | Skill Builder |
 
-## 5. Global Swarms, Cognitive Memory, Quality & Git (29 skills)
+## 6. Global Swarms, Cognitive Memory, Quality & Git (29 skills)
 
 | Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
 |---|---|---|---|---|

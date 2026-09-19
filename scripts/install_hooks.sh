@@ -36,7 +36,7 @@ if ! $RUNNER "$AUDIT_SCRIPT"; then
     echo "❌ Commit rejected: Skills audit failed."
     echo "💡 Remediation:"
     echo "   1. Ensure all SKILL.md files start with '---' and contain required YAML frontmatter."
-    echo "   2. Verify that token counts remain <= 800 tokens."
+    echo "   2. Verify token counts stay within tier ceilings (Tier 1 <= 750, Tier 2 <= 1200, Tier 3 <= 1400) and <= declared tokens_budget."
     echo "   3. Fix any broken relative links in markdown."
     echo "   4. Run 'scripts/audit_toolkit.py' locally to debug before committing."
     echo ""
