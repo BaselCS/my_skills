@@ -1,131 +1,132 @@
-# 🚀 مستودع مهارات وكلاء الذكاء الاصطناعي (Agent Skills Toolkit)
+# 🚀 AI Agent Skills Toolkit
 
-مستودع مركزي معياري لإدارة وتوزيع مهارات وكلاء الذكاء الاصطناعي (AI Agent Skills) على مختلف بيئات ومشاريع التطوير (Flutter, Python, Web, Databases, Swarms).
-
----
-
-## 📑 فهرس المحتويات
-1. [نظرة عامة وهدف المشروع](#-نظرة-عامة-وهدف-المشروع)
-2. [هيكل المجلدات والتصنيف المعماري](#-هيكل-المجلدات-والتصنيف-المعماري)
-3. [أداة إدارة المهارات (toolkit-cli)](#-أداة-إدارة-المهارات-toolkit-cli)
-4. [كيفية إضافة مهارة جديدة](#-كيفية-إضافة-مهارة-جديدة-خطوة-بخطوة)
-5. [معايير الترويسة الإلزامية (YAML Frontmatter)](#-معايير-الترويسة-الإلزامية-yaml-frontmatter)
-6. [نظام ميزانية التوكنز (Token Budgeting)](#-نظام-ميزانية-التوكنز-token-budgeting)
-7. [خطاف التحقق التلقائي (Git Pre-Commit Hook)](#-خطاف-التحقق-التلقائي-git-pre-commit-hook)
-8. [أمثلة عملية للاستخدام](#-أمثلة-عملية-للاستخدام)
+A production-grade, standardized repository for managing, auditing, and dynamically mounting AI agent skills across diverse development environments (Flutter, Dart, Python, Computer Vision, Web, Databases, and Swarms).
 
 ---
 
-## 🎯 نظرة عامة وهدف المشروع
-
-يوفر هذا المستودع مجموعة معيارية تضم **أكثر من 117 مهارة متخصصة** لوكلاء الذكاء الاصطناعي. تم تصميم كل مهارة كملف تعليمات مركز `SKILL.md` خاضع لترويسة YAML قياسية وميزانية توكنز محددة لضمان أعلى كفاءة وأداء دون إهدار لنافذة السياق (Context Window).
+## 📑 Table of Contents
+1. [Overview & Purpose](#-overview--purpose)
+2. [Directory Architecture](#-directory-architecture)
+3. [Dynamic Skills Manager (`toolkit-cli`)](#-dynamic-skills-manager-toolkit-cli)
+4. [Step-by-Step: Adding a New Skill](#-step-by-step-adding-a-new-skill)
+5. [Mandatory YAML Frontmatter Schema](#-mandatory-yaml-frontmatter-schema)
+6. [Tiered Token Budgeting System](#-tiered-token-budgeting-system)
+7. [Automated Git Pre-Commit Hook](#-automated-git-pre-commit-hook)
+8. [Practical Usage Examples](#-practical-usage-examples)
+9. [Reference Documentation](#-reference-documentation)
 
 ---
 
-## 📂 هيكل المجلدات والتصنيف المعماري
+## 🎯 Overview & Purpose
+
+This repository houses **117+ modular, production-ready AI Agent Skills**. Each skill is packaged as an atomic instruction unit (`SKILL.md`) with deterministic YAML triggers, explicit package conflicts, and enforced token budgets to prevent LLM context-window exhaustion while maximizing reasoning accuracy.
+
+---
+
+## 📂 Directory Architecture
 
 ```text
 my_skills/
 ├── bin/
-│   └── toolkit-cli.py                  # الأداة المركزية لربط وإدارة المهارات
-├── databases/                          # مهارات قواعد البيانات والبنية التحتية
-│   ├── postgres/                       # أفضل ممارسات واستعلامات PostgreSQL
-│   ├── redis/                          # كاش، بحث دلالي، كلاسترينج، وملاحظة Redis
-│   └── supabase/                       # مصادقة، سياسات RLS، ودوال Edge Functions
-├── frameworks/                         # مهارات أطر العمل المتخصصة
-│   ├── dart/                           # لغة Dart 3، السجلات، مطابقة الأنماط، FFI، واختبارات الوحدة
-│   ├── flutter/                        # فلاتر: معمارية، State Management (BLoC/Stacked)، SQLite (Drift)، Dio
-│   ├── gemini_ai/                      # واجهات Gemini APIs التفاعلية، البث المباشر، وتوليد الوسائط
-│   ├── python/                         # بايثون: FastAPI، PydanticAI، Logfire، ورؤية الحاسوب (TensorRT/OpenCV)
-│   └── web/                            # واجهات الويب: PixiJS، أنظمة التصميم UI/UX Pro Max، و XState
-├── global/                             # المهارات العامة المشتركة بين جميع المشاريع
-│   ├── agents_swarm/                   # تنسيق أسراب الوكلاء وهيكلية اتخاذ القرار الجماعي
-│   ├── cognitive_memory/               # مخازن الذاكرة الدلالية والتعلم التراكمي للوكلاء
-│   ├── localization/                   # دعم اللغة العربية والاتجاه من اليمين لليسار (RTL)
-│   ├── quality_and_dev/                # التحقق وضمان الجودة، تشخيص الأعطال، والبرمجة التشاركية
-│   ├── token_efficiency/               # مهارات ضغط المخرجات وتوفير التوكنز (Caveman Suite)
-│   └── workflows/git/                  # مراجعة الأكواد وإدارة مستودعات Git الآلية
-├── scripts/                            # أدوات الفحص والأتمتة الداخلية
-│   ├── audit_toolkit.py                # محرك الفحص والتدقيق البرمجي الشامل
-│   └── install_hooks.sh                # سكربت تثبيت خطافات Git للتحقق المسبق
-└── AI_AGENT_SKILLS.md                  # الفهرس المرجعي الكامل لكافة المهارات بالعربية
+│   └── toolkit-cli.py                  # Core CLI tool to mount/unmount/list/audit skills
+├── databases/                          # Database engines & infrastructure
+│   ├── postgres/                       # PostgreSQL query optimization & indexing
+│   ├── redis/                          # Redis cache, semantic vector search, clustering
+│   └── supabase/                       # Supabase Auth, RLS security policies, Edge Functions
+├── frameworks/                         # Framework & language specific skills
+│   ├── dart/                           # Dart 3 records, pattern matching, FFI, testing
+│   ├── flutter/                        # Flutter state (BLoC/Stacked), storage (Drift), Dio networking
+│   ├── gemini_ai/                      # Gemini interactions API, Live WebSockets, Omni Flash
+│   ├── python/                         # Python FastAPI, PydanticAI, Logfire, Computer Vision (TensorRT/OpenCV)
+│   └── web/                            # Web frontend: PixiJS, UI/UX Pro Max, XState
+├── global/                             # Shared agent capabilities
+│   ├── agents_swarm/                   # Swarm orchestration, topologies, consensus
+│   ├── cognitive_memory/               # Agent memory stores, vector search, episodic retention
+│   ├── localization/                   # Arabic RTL layout, typography, bidirectional text
+│   ├── quality_and_dev/                # Verification, crash diagnosis, pair programming, UI widgets
+│   ├── token_efficiency/               # Token reduction suite (Caveman compress, review, commit)
+│   └── workflows/git/                  # Automated GitHub workflows, PR review, release management
+├── scripts/                            # Validation & automation tools
+│   ├── audit_toolkit.py                # Standalone schema and token budget verification engine
+│   └── install_hooks.sh                # Pre-commit hook installer
+├── AI_AGENT_SKILLS.md                  # Comprehensive skills catalog & trigger matrix (English)
+├── skibme.md                           # الدليل المرجعي الكامل والشامل باللغة العربية
+└── README.md                           # Main documentation (English)
 ```
 
 ---
 
-## 🛠️ أداة إدارة المهارات (toolkit-cli)
+## 🛠️ Dynamic Skills Manager (`toolkit-cli`)
 
-تتيح أداة `bin/toolkit-cli.py` ربط المهارات المتوافقة مع أي مشروع تلقائياً عبر الروابط الرمزية (Symlinks) داخل مجلد `.agent/skills/` في المشروع المستهدف.
+The `bin/toolkit-cli.py` utility dynamically inspects any target codebase, detects its technology stack, resolves package conflicts, and symlinks matching skills into `.agent/skills/`.
 
-### 1. ربط المهارات بمشروع (`mount`)
-يقوم الأمر بفحص ملفات المشروع (`pubspec.yaml` أو `pyproject.toml` أو `package.json`) ومطابقة المهارات المناسبة وحل أي تعارضات:
+### 1. Mount Skills into a Target Project (`mount`)
+Inspects project manifests (`pubspec.yaml`, `pyproject.toml`, `package.json`, `requirements.txt`, `docker-compose.yml`):
 ```bash
-# تشغيل باستخدام uv
+# Using uv runner (recommended)
 uv run --with pyyaml python /home/basel/Work/my_skills/bin/toolkit-cli.py mount /path/to/your_project
 
-# أو تشغيل مباشر
+# Direct execution
 /home/basel/Work/my_skills/bin/toolkit-cli.py mount /path/to/your_project
 ```
 
-#### حل التعارضات يدوياً عند الحاجة (`--prefer`):
-إذا كان المشروع يحتوي على حزمتين متعارضتين (مثلاً `stacked` و `flutter_bloc`):
+#### Explicit Conflict Resolution (`--prefer`):
+When a target project declares conflicting dependencies (e.g., both `stacked` and `flutter_bloc`):
 ```bash
 uv run --with pyyaml python bin/toolkit-cli.py mount /path/to/project --prefer=flutter-state-bloc
 ```
 
-### 2. إزالة المهارات من المشروع (`unmount`)
-يقوم بإلغاء كافة الروابط الرمزية وحذف ملف الفهرس دون المساس بملفاتك الخاصة:
+### 2. Unmount Skills (`unmount`)
+Safely removes all mounted symlinks and the active skills manifest without touching user files:
 ```bash
 uv run --with pyyaml python bin/toolkit-cli.py unmount /path/to/your_project
 ```
 
-### 3. استعراض قائمة المهارات (`list`)
-عرض جدول تفصيلي بجميع المهارات وأطر عملها وميزانية التوكنز الخاصة بها:
+### 3. List All Skills (`list`)
+Displays an itemized table of available skills, frameworks, actual token counts, and declared budgets:
 ```bash
-# عرض كل المهارات
+# List all skills
 uv run --with pyyaml python bin/toolkit-cli.py list
 
-# تصفية حسب إطار عمل محدد
+# Filter by framework
 uv run --with pyyaml python bin/toolkit-cli.py list --framework=flutter
 uv run --with pyyaml python bin/toolkit-cli.py list --framework=python
 ```
 
-### 4. تدقيق المستودع (`audit`)
-تشغيل فحص شامل للترويسات والروابط والميزانيات:
+### 4. Audit Repository (`audit`)
+Executes full verification across all skills:
 ```bash
 uv run --with pyyaml python bin/toolkit-cli.py audit
 ```
 
 ---
 
-## ✍️ كيفية إضافة مهارة جديدة خطوة بخطوة
+## ✍️ Step-by-Step: Adding a New Skill
 
-لإضافة مهارة جديدة للمستودع:
+1. **Choose Category Directory:**
+   - Flutter skill: `frameworks/flutter/<category>/<skill-id>/SKILL.md`
+   - Python skill: `frameworks/python/<category>/<skill-id>/SKILL.md`
+   - Global skill: `global/<category>/<skill-id>/SKILL.md`
 
-1. **حدد المسار المناسب:**
-   - إذا كانت مهارة فلاتر: `frameworks/flutter/<category>/<skill-id>/SKILL.md`
-   - إذا كانت مهارة بايثون: `frameworks/python/<category>/<skill-id>/SKILL.md`
-   - إذا كانت مهارة عامة: `global/<category>/<skill-id>/SKILL.md`
+2. **Create `SKILL.md` with Strict Frontmatter:**
+   Ensure the YAML frontmatter adheres to the standard schema below.
 
-2. **أنشئ ملف `SKILL.md`:**
-   يجب أن يبدأ الملف بترويسة YAML مطابقة للمواصفات، متبوعة بالتعليمات والأمثلة البرمجية الكاملة.
-
-3. **افحص المهارة للتأكد من مطابقتها:**
+3. **Validate Compliance:**
    ```bash
    uv run --with pyyaml python scripts/audit_toolkit.py
    ```
 
 ---
 
-## 📋 معايير الترويسة الإلزامية (YAML Frontmatter)
+## 📋 Mandatory YAML Frontmatter Schema
 
-يجب أن تبدأ كل مهارة `SKILL.md` بالترويسة التالية بدقة:
+Every `SKILL.md` must start with this exact block:
 
 ```yaml
 ---
-id: "my-skill-identifier"
-name: "Skill Title in English"
-framework: "flutter" # الخيارات: flutter, dart, fastapi, python, redis, postgres, pixijs, web, general
+id: "my-skill-id"
+name: "Concise Skill Title"
+framework: "flutter" # Options: flutter, dart, fastapi, python, redis, postgres, pixijs, web, general
 version: "1.0.0"
 triggers:
   dependency_contains: ["package_name"]
@@ -135,58 +136,58 @@ tokens_budget: 650
 ---
 ```
 
-### الحقول المطلوبة:
-- **`id`**: معرف فريد بالحروف الصغيرة والشرطات (Kebab-case) يطابق اسم المجلد.
-- **`name`**: عنوان وصفي وواضح للمهارة.
-- **`framework`**: اسم إطار العمل أو `general` للمهارات العامة.
-- **`version`**: إصدار المهارة وفق معايير الإصدار الدلالي (SemVer).
+### Field Definitions:
+- **`id`**: Unique kebab-case identifier matching the parent folder name.
+- **`name`**: Clear, descriptive skill title.
+- **`framework`**: Framework identifier or `general`.
+- **`version`**: Semantic versioning string (`1.0.0`).
 - **`triggers`**:
-  - `dependency_contains`: أسماء الحزم التي تفعل المهارة عند وجودها في المشروع.
-  - `file_patterns`: أنماط الملفات التي تشير لضرورة استخدام المهارة.
-- **`conflicts_with`**: مصفوفة تحتوي على معرفات المهارات التي تتعارض مع هذه المهارة.
-- **`tokens_budget`**: عدد صحيح يحدد الحد الأقصى المسموح به للتوكنز.
+  - `dependency_contains`: List of dependency package names that trigger mounting.
+  - `file_patterns`: List of file glob patterns that trigger mounting.
+- **`conflicts_with`**: List of skill IDs that cannot be co-mounted simultaneously.
+- **`tokens_budget`**: Integer specifying the upper token allowance.
 
 ---
 
-## 📊 نظام ميزانية التوكنز (Token Budgeting)
+## 📊 Tiered Token Budgeting System
 
-تم تصنيف المهارات وفق 3 مستويات لضمان عدم تجاوز السعة المثالية:
+To maintain low token latency and prevent context pollution, skills follow a 3-tier ceiling:
 
-| المستوى (Tier) | النطاق المسموح | نوع المهارات المشمولة |
+| Tier | Maximum Ceiling | Scope |
 |---|---|---|
-| **Tier 1 (Core & Syntax)** | حتى **750** توكن | القواعد النحوية، أدوات سطر الأوامر، الاختبارات البسيطة |
-| **Tier 2 (Architecture & Infra)** | حتى **1200** توكن | المعماريات (BLoC/Stacked)، الشبكات (Dio)، وقواعد البيانات (Drift/Postgres) |
-| **Tier 3 (High-Performance)** | حتى **1400** توكن | رؤية الحاسوب ومحركات الاستدلال (TensorRT/CUDA)، ومعالجة الفيديو |
+| **Tier 1 (Core & Syntax)** | **750 tokens** | Syntax guides, CLI helpers, testing utilities, formatting |
+| **Tier 2 (Architecture & Infra)** | **1200 tokens** | State management (BLoC/Stacked), storage (Drift), networking (Dio), FastAPI Docker |
+| **Tier 3 (High-Performance)** | **1400 tokens** | Real-time computer vision (TensorRT/YOLO/CUDA), video pipelines, swarms |
 
 ---
 
-## 🔒 خطاف التحقق التلقائي (Git Pre-Commit Hook)
+## 🔒 Automated Git Pre-Commit Hook
 
-يمنع خطاف Git أي محاولة لحفظ (Commit) مهارة غير متوافقة أو تحتوي على أخطاء تنسيق أو روابط تالفة أو تجاوز لميزانية التوكنز.
+A pre-commit hook guarantees that no invalid, non-compliant, or bloated skills enter the codebase.
 
-### تثبيت الخطاف:
+### Install Hook:
 ```bash
 bash scripts/install_hooks.sh
 ```
 
-عند تنفيذ أي `git commit`، سيتم تشغيل الفحص آلياً:
-- ✅ إذا كان كل شيء سليماً: يتم قبول الحفظ.
-- ❌ إذا وجد خطأ: يتم رفض الحفظ مع عرض تفاصيل الخطأ وطريقة تصحيحه.
+During every `git commit`, `scripts/audit_toolkit.py` is invoked automatically:
+- ✅ **Pass**: Commit is accepted.
+- ❌ **Fail**: Commit is rejected with detailed error logs and actionable fixes.
 
 ---
 
-## 💡 أمثلة عملية للاستخدام
+## 💡 Practical Usage Examples
 
-### تطبيق فلاتر يستخدم Dio و Drift:
+### Mounting on a Flutter Project with Dio & Drift:
 ```bash
-cd /home/basel/Work/flutter/my_flutter_app
+cd /home/basel/Work/flutter/wallet
 uv run --with pyyaml python /home/basel/Work/my_skills/bin/toolkit-cli.py mount .
 ```
-النتيجة: يتم تلقائياً ربط مهارات `flutter-expert`, `flutter-use-dio`, `flutter-storage-drift`, و `dart-proficient` داخل `.agent/skills/`.
+Result: `.agent/skills/` is populated with `flutter-expert`, `flutter-use-dio`, `flutter-storage-drift`, and `dart-proficient`.
 
-### مشروع ذكاء اصطناعي يستخدم Python و YOLO TensorRT:
+### Mounting on an Edge AI Computer Vision Project:
 ```bash
-cd /home/basel/Work/python/my_vision_app
+cd /home/basel/Work/python/FruitBot
 uv run --with pyyaml python /home/basel/Work/my_skills/bin/toolkit-cli.py mount .
 ```
-النتيجة: يتم ربط `tensorrt-yolo-inference`, `opencv-video-pipeline`, و `caveman` فوراً.
+Result: Mounts `tensorrt-yolo-inference`, `opencv-video-pipeline`, and `caveman`.
