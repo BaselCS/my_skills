@@ -4,7 +4,7 @@ scripts/audit_toolkit.py
 Audits all SKILL.md files in the repository for:
 1. Strict YAML frontmatter schema compliance
 2. Tiered token budget adherence:
-   - Tier 1 (Core & Syntax): Up to 600 tokens
+   - Tier 1 (Core & Syntax): Up to 750 tokens
    - Tier 2 (Architecture, Networking & Storage): Up to 1200 tokens
    - Tier 3 (Native Pipelines & High-Performance Engines): Up to 1400 tokens
 3. Actual tokens <= declared tokens_budget
