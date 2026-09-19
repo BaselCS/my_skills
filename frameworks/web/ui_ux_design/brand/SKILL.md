@@ -10,7 +10,7 @@ triggers:
   - '**/*.ts'
   - '**/*.tsx'
 conflicts_with: []
-tokens_budget: 764
+tokens_budget: 750
 ---
 
 # Brand

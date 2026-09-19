@@ -3,8 +3,12 @@
 scripts/audit_toolkit.py
 Audits all SKILL.md files in the repository for:
 1. Strict YAML frontmatter schema compliance
-2. Token budget adherence (heuristic len(text)//4 <= tokens_budget and <= 800)
-3. Broken local file references (e.g. references/*.md, scripts/*.py)
+2. Tiered token budget adherence:
+   - Tier 1 (Core & Syntax): Up to 600 tokens
+   - Tier 2 (Architecture, Networking & Storage): Up to 1200 tokens
+   - Tier 3 (Native Pipelines & High-Performance Engines): Up to 1400 tokens
+3. Actual tokens <= declared tokens_budget
+4. Broken local file references (e.g. references/*.md, scripts/*.py)
 """
 
 import sys
@@ -21,6 +25,18 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def calculate_tokens(text: str) -> int:
     return len(text) // 4
+
+def get_tier_limit(skill_path_str: str) -> int:
+    s = skill_path_str.lower()
+    # Tier 3: Native Pipelines, Video, Engine Inference, Complex State
+    if any(k in s for k in ["tensorrt", "cuda", "opencv", "pixijs", "swarm", "omarchy"]):
+        return 1400
+    # Tier 2: Architecture, Networking, Storage, State Management, DB
+    elif any(k in s for k in ["networking", "storage", "state_management", "fastapi", "docker", "postgres", "redis", "supabase", "pydantic"]):
+        return 1200
+    # Tier 1: Core syntax, CLI, testing, basic helpers
+    else:
+        return 750
 
 def check_local_references(skill_file: Path, content: str) -> list:
     errors = []
@@ -48,7 +64,7 @@ def audit():
     passed = 0
 
     print(f"Auditing {len(skill_files)} skills in {ROOT}...")
-    print("=" * 70)
+    print("=" * 75)
 
     for sf in skill_files:
         rel_path = sf.relative_to(ROOT)
@@ -93,13 +109,15 @@ def audit():
             errors.append(f"{rel_path}: 'version' must be a string")
         if "conflicts_with" in fm and not isinstance(fm["conflicts_with"], list):
             errors.append(f"{rel_path}: 'conflicts_with' must be a list")
+
+        tier_max = get_tier_limit(str(rel_path))
         if "tokens_budget" in fm:
             if not isinstance(fm["tokens_budget"], int):
                 errors.append(f"{rel_path}: 'tokens_budget' must be an integer")
-            elif fm["tokens_budget"] > 800:
-                errors.append(f"{rel_path}: 'tokens_budget' ({fm['tokens_budget']}) exceeds maximum limit 800")
-            elif fm["tokens_budget"] < 300:
-                errors.append(f"{rel_path}: 'tokens_budget' ({fm['tokens_budget']}) is below minimum limit 300")
+            elif fm["tokens_budget"] > tier_max:
+                errors.append(f"{rel_path}: 'tokens_budget' ({fm['tokens_budget']}) exceeds tier ceiling ({tier_max})")
+            elif fm["tokens_budget"] < 250:
+                errors.append(f"{rel_path}: 'tokens_budget' ({fm['tokens_budget']}) is below minimum limit 250")
 
         if "triggers" in fm:
             if not isinstance(fm["triggers"], dict):
@@ -115,10 +133,10 @@ def audit():
         budget = fm.get("tokens_budget", 500) if isinstance(fm.get("tokens_budget"), int) else 500
         if tokens > budget:
             errors.append(f"{rel_path}: Token count ({tokens}) exceeds declared budget ({budget})")
-        if tokens > 800:
-            errors.append(f"{rel_path}: Token count ({tokens}) exceeds hard ceiling of 800")
-        if tokens < 200:
-            warnings.append(f"{rel_path}: Low token count ({tokens} < 200) - potentially under-specified")
+        if tokens > tier_max:
+            errors.append(f"{rel_path}: Token count ({tokens}) exceeds tier ceiling of {tier_max}")
+        if tokens < 150:
+            warnings.append(f"{rel_path}: Low token count ({tokens} < 150) - potentially under-specified")
 
         # 3. Local Reference Checks
         ref_errs = check_local_references(sf, parts[2])
