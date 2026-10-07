@@ -4,7 +4,7 @@ name: "Arabic Right-to-Left (RTL) Layout & Typography"
 framework: "general"
 version: "1.0.0"
 triggers:
-  dependency_contains: ["core"]
+  dependency_contains: ["arabic", "rtl", "core"]
   file_patterns: ["**/*"]
 conflicts_with: []
 tokens_budget: 400

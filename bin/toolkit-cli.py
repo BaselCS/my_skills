@@ -100,6 +100,20 @@ def detect_project_stack(target_dir: Path):
             if kw in txt:
                 detected_deps.add(kw)
 
+    html_files = list(target_dir.glob("*.html"))
+    if html_files:
+        manifests.append(html_files[0].name)
+        detected_deps.add("web")
+        for hf in html_files:
+            try:
+                htxt = hf.read_text(encoding="utf-8", errors="ignore").lower()
+                if "dir=" in htxt or "arabic" in htxt or "rtl" in htxt:
+                    detected_deps.add("arabic")
+                    detected_deps.add("rtl")
+                    break
+            except Exception:
+                pass
+
     # 4. Databases & Infra
     docker_comp = target_dir / "docker-compose.yml"
     if docker_comp.exists() or (target_dir / "docker-compose.yaml").exists():
@@ -129,7 +143,7 @@ def match_skills(skills, detected_deps, target_dir):
         pat_matched = False
         if pat_triggers and not dep_matched:
             for pat in pat_triggers:
-                if pat not in ["**/*", "**/*.dart", "**/*.py", "**/*.sql", "**/*.ts", "**/*.tsx"]:
+                if pat not in ["**/*", "**/*.dart", "**/*.py", "**/*.sql", "**/*.ts", "**/*.tsx", "**/*.js"]:
                     if list(target_dir.glob(pat)):
                         pat_matched = True
                         break
@@ -189,8 +203,18 @@ def cmd_mount(args):
     print(f"📦 Detected dependencies/tags: {', '.join(sorted(detected_deps)) if detected_deps else 'None'}")
 
     skills = load_all_skills()
-    matched = match_skills(skills, detected_deps, target_dir)
-    print(f"🎯 Matched {len(matched)} skills based on project profile.")
+    if getattr(args, "skills", None):
+        requested = [s.strip() for s in args.skills.split(",") if s.strip()]
+        matched = {}
+        for req in requested:
+            if req in skills:
+                matched[req] = skills[req]
+            else:
+                print(f"⚠️ Warning: Skill '{req}' not found in catalog.")
+        print(f"🎯 Explicitly selected {len(matched)} skills.")
+    else:
+        matched = match_skills(skills, detected_deps, target_dir)
+        print(f"🎯 Matched {len(matched)} skills based on project profile.")
 
     try:
         resolved = resolve_conflicts(matched, detected_deps, prefer=args.prefer)
@@ -288,6 +312,7 @@ def main():
     p_mount = subparsers.add_parser("mount", help="Mount matching skills into target project")
     p_mount.add_argument("target_project_path", help="Path to target project")
     p_mount.add_argument("--prefer", help="Preferred skill ID in case of conflict", default=None)
+    p_mount.add_argument("--skills", help="Comma-separated list of explicit skill IDs to mount", default=None)
     p_mount.set_defaults(func=cmd_mount)
 
     # unmount
