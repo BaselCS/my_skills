@@ -1,6 +1,6 @@
-# AI Agent Skills Master Index (Complete 117 Skills Catalog)
+# AI Agent Skills Master Index (Complete 116 Skills Catalog)
 
-Master index covering all **117 active agent skills** in the repository.
+Master index covering all **116 active agent skills** in the repository.
 Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to/project`.
 
 ## 1. Flutter & Dart Skills (27 skills)
@@ -116,16 +116,15 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `ui-ux-pro-max` | `frameworks/web/ui_ux_design/ui-ux-pro-max` | `web` | `636/689` | UI/UX Pro Max - Design Intelligence |
 | `xstate` | `frameworks/web/xstate` | `xstate` | `630/690` | XState v5 Skill |
 
-## 6. Global Swarms, Cognitive Memory, Quality & Git (29 skills)
+## 6. Global Swarms, Cognitive Memory, Quality & Git (28 skills)
 
 | Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
 |---|---|---|---|---|
+| `egm` | `global/agents_swarm/egm` | `core` | `1214/1250` | Elephant-Goldfish Model (EGM) Spec-Driven Multi-Agent Swarm |
 | `swarm-orchestration` | `global/agents_swarm/swarm-orchestration` | `core` | `440/492` | Swarm Orchestration & Multi-Agent Coordination |
 | `agent-memory-store` | `global/cognitive_memory/agent-memory-store` | `core` | `318/372` | Agent Memory Store & Cognitive Persistence |
 | `reasoningbank-agentdb` | `global/cognitive_memory/reasoningbank-agentdb` | `core` | `635/692` | ReasoningBank with AgentDB |
 | `reasoningbank-intelligence` | `global/cognitive_memory/reasoningbank-intelligence` | `core` | `631/687` | ReasoningBank Intelligence |
-| `arabic-reverse` | `global/localization/arabic-reverse` | `core` | `304/355` | Arabic Reversed Output RTL Rendering for Non-BiDi Terminals |
-| `arabic-rtl` | `global/localization/arabic-rtl` | `core` | `322/400` | Arabic Right-to-Left (RTL) Layout & Typography |
 | `conversations` | `global/quality_and_dev/conversations` | `core` | `205/350` | Past Conversations Skill |
 | `diagnose-crash` | `global/quality_and_dev/diagnose-crash` | `core` | `628/689` | Diagnosing a Crash |
 | `generative_ui` | `global/quality_and_dev/generative_ui` | `web` | `619/678` | Generative UI |

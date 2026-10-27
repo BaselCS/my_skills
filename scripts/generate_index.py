@@ -35,15 +35,16 @@ def generate():
             })
 
     categories = {
-        "1. Flutter & Dart Skills": [s for s in skills if s["framework"] in ["flutter", "dart"]],
-        "2. Python, FastAPI & Computer Vision": [s for s in skills if s["framework"] in ["python", "fastapi"]],
-        "3. Databases & Storage (Postgres, Redis, Supabase)": [s for s in skills if s["framework"] in ["postgres", "redis"] or "supabase" in s["path"]],
-        "4. Web, PixiJS & UI/UX Design": [s for s in skills if s["framework"] in ["web", "pixijs"]],
-        "5. Global Swarms, Cognitive Memory, Quality & Git": [s for s in skills if s["path"].startswith("global/")]
+        "1. Flutter & Dart Skills": [s for s in skills if s["path"].startswith("frameworks/flutter") or s["path"].startswith("frameworks/dart")],
+        "2. Python, FastAPI & Computer Vision": [s for s in skills if s["path"].startswith("frameworks/python")],
+        "3. Gemini AI & APIs": [s for s in skills if s["path"].startswith("frameworks/gemini_ai")],
+        "4. Databases & Storage (Postgres, Redis, Supabase)": [s for s in skills if s["path"].startswith("databases/")],
+        "5. Web, PixiJS & UI/UX Design": [s for s in skills if s["path"].startswith("frameworks/web")],
+        "6. Global Swarms, Cognitive Memory, Quality & Git": [s for s in skills if s["path"].startswith("global/")]
     }
 
     out = [
-        "# AI Agent Skills Master Index (Complete 117 Skills Catalog)\n",
+        f"# AI Agent Skills Master Index (Complete {len(skills)} Skills Catalog)\n",
         f"Master index covering all **{len(skills)} active agent skills** in the repository.",
         "Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to/project`.\n"
     ]
