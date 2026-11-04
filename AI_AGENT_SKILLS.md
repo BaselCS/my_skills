@@ -1,6 +1,6 @@
-# AI Agent Skills Master Index (Complete 116 Skills Catalog)
+# AI Agent Skills Master Index (Complete 117 Skills Catalog)
 
-Master index covering all **116 active agent skills** in the repository.
+Master index covering all **117 active agent skills** in the repository.
 Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to/project`.
 
 ## 1. Flutter & Dart Skills (27 skills)
@@ -116,7 +116,7 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `ui-ux-pro-max` | `frameworks/web/ui_ux_design/ui-ux-pro-max` | `web` | `636/689` | UI/UX Pro Max - Design Intelligence |
 | `xstate` | `frameworks/web/xstate` | `xstate` | `630/690` | XState v5 Skill |
 
-## 6. Global Swarms, Cognitive Memory, Quality & Git (28 skills)
+## 6. Global Swarms, Cognitive Memory, Quality & Git (29 skills)
 
 | Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
 |---|---|---|---|---|
@@ -148,4 +148,5 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `github-release-management` | `global/workflows/git/github-release-management` | `core` | `634/689` | GitHub Release Management Skill |
 | `github-workflow-automation` | `global/workflows/git/github-workflow-automation` | `core` | `640/695` | GitHub Workflow Automation Skill |
 | `permissioned-github` | `global/workflows/git/permissioned-github` | `core` | `628/690` | GitHub Skill |
+| `super-productivity-tasks` | `global/workflows/super-productivity-tasks` | `core` | `750/750` | Super Productivity Task Control |
 
