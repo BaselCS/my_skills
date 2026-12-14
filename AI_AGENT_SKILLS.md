@@ -1,6 +1,6 @@
-# AI Agent Skills Master Index (Complete 117 Skills Catalog)
+# AI Agent Skills Master Index (Complete 118 Skills Catalog)
 
-Master index covering all **117 active agent skills** in the repository.
+Master index covering all **118 active agent skills** in the repository.
 Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to/project`.
 
 ## 1. Flutter & Dart Skills (27 skills)
@@ -116,7 +116,7 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `ui-ux-pro-max` | `frameworks/web/ui_ux_design/ui-ux-pro-max` | `web` | `636/689` | UI/UX Pro Max - Design Intelligence |
 | `xstate` | `frameworks/web/xstate` | `xstate` | `630/690` | XState v5 Skill |
 
-## 6. Global Swarms, Cognitive Memory, Quality & Git (29 skills)
+## 6. Global Swarms, Cognitive Memory, Quality & Git (30 skills)
 
 | Skill ID | Relative Directory | Triggers | Tokens / Budget | Description |
 |---|---|---|---|---|
@@ -142,6 +142,7 @@ Mount skills into target projects via `python3 bin/toolkit-cli.py mount /path/to
 | `caveman-help` | `global/token_efficiency/caveman-help` | `core` | `557/620` | Caveman Help |
 | `caveman-review` | `global/token_efficiency/caveman-review` | `core` | `628/690` | Caveman Review |
 | `caveman-stats` | `global/token_efficiency/caveman-stats` | `core` | `261/350` | Caveman Token Usage & Efficiency Statistics |
+| `token-economizer` | `global/token_efficiency/token-economizer` | `core` | `603/680` | Token Economizer |
 | `github-code-review` | `global/workflows/git/github-code-review` | `core` | `632/690` | GitHub Code Review Skill |
 | `github-multi-repo` | `global/workflows/git/github-multi-repo` | `core` | `635/689` | GitHub Multi-Repository Coordination Skill |
 | `github-project-management` | `global/workflows/git/github-project-management` | `core` | `624/680` | GitHub Project Management |
